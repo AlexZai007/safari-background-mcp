@@ -5,6 +5,7 @@
 <p align="center">
   <a href="https://github.com/AlexZai007/safari-background-mcp/actions/workflows/test.yml"><img src="https://github.com/AlexZai007/safari-background-mcp/actions/workflows/test.yml/badge.svg" alt="tests"></a>
   <img src="https://img.shields.io/badge/macOS-Safari-0A84FF?logo=safari&logoColor=white" alt="macOS Safari">
+  <a href="https://www.npmjs.com/package/safari-background-mcp"><img src="https://img.shields.io/npm/v/safari-background-mcp?color=CB3837&logo=npm" alt="npm"></a>
   <img src="https://img.shields.io/badge/node-%E2%89%A520-339933?logo=node.js&logoColor=white" alt="Node 20+">
   <img src="https://img.shields.io/badge/MCP-server-7C3AED" alt="MCP server">
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
@@ -61,12 +62,10 @@ Seven calls, about 3.5 s of Safari work. Notice what the agent does **not** get:
 
 ## Install
 
-From source:
+Claude Code:
 
 ```bash
-git clone https://github.com/AlexZai007/safari-background-mcp.git
-cd safari-background-mcp && npm install
-claude mcp add safari -- node "$PWD/server.mjs"
+claude mcp add safari -- npx -y safari-background-mcp
 ```
 
 Claude Desktop / Cursor / any MCP client (`mcpServers` config):
@@ -74,13 +73,18 @@ Claude Desktop / Cursor / any MCP client (`mcpServers` config):
 ```json
 {
   "mcpServers": {
-    "safari": { "command": "node", "args": ["/path/to/safari-background-mcp/server.mjs"] }
+    "safari": { "command": "npx", "args": ["-y", "safari-background-mcp"] }
   }
 }
 ```
 
-> [!NOTE]
-> The package is not on npm yet. Once it is, `claude mcp add safari -- npx -y safari-background-mcp` will work without cloning.
+From source:
+
+```bash
+git clone https://github.com/AlexZai007/safari-background-mcp.git
+cd safari-background-mcp && npm install
+claude mcp add safari -- node "$PWD/server.mjs"
+```
 
 Then ask your agent something like *“open my GitHub notifications in Safari and summarize them”* — it will use your existing login, in a background tab.
 
