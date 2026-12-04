@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/media/banner.png" alt="safari-background-mcp — AI agents drive your real Safari in the background" width="100%">
+  <img src="https://raw.githubusercontent.com/AlexZai007/safari-background-mcp/main/docs/media/banner.png" alt="safari-background-mcp — AI agents drive your real Safari in the background" width="100%">
 </p>
 
 <p align="center">
@@ -32,8 +32,8 @@ An agent signs up on a web page. On the left — what happens inside the agent's
 
 <table>
   <tr>
-    <td width="40%" valign="top"><img src="docs/media/safari-demo.gif" alt="Safari: the agent fills the form in a background tab and submits it"></td>
-    <td width="60%" valign="top"><img src="docs/media/terminal-demo.gif" alt="Terminal: the tool calls and their compact responses"></td>
+    <td width="40%" valign="top"><img src="https://raw.githubusercontent.com/AlexZai007/safari-background-mcp/main/docs/media/safari-demo.gif" alt="Safari: the agent fills the form in a background tab and submits it"></td>
+    <td width="60%" valign="top"><img src="https://raw.githubusercontent.com/AlexZai007/safari-background-mcp/main/docs/media/terminal-demo.gif" alt="Terminal: the tool calls and their compact responses"></td>
   </tr>
   <tr>
     <td align="center"><sub>inside the background tab</sub></td>
@@ -161,7 +161,7 @@ changes since last snapshot:
 
 ## How it works
 
-<p align="center"><img src="docs/media/architecture.png" alt="MCP client → stdio → Node server → NDJSON → JXA bridge → Apple Events → Safari" width="100%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/AlexZai007/safari-background-mcp/main/docs/media/architecture.png" alt="MCP client → stdio → Node server → NDJSON → JXA bridge → Apple Events → Safari" width="100%"></p>
 
 - `src/jxa/bridge.js` — JXA side: window/tab addressing, background tabs, optional agent window, focus guard; newline-delimited JSON over stdin/stdout.
 - `src/bridge.mjs` — Node side: request queue, per-call timeouts, automatic restart of a hung bridge.

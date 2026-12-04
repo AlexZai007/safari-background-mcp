@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.AlexZai007/safari-background-mcp",
+  "description": "Drives your real Safari (with your logins) in the background: never steals focus, ~15 ms per call.",
+  "repository": {
+    "url": "https://github.com/AlexZai007/safari-background-mcp",
+    "source": "github",
+    "id": "1483375788"
+  },
+  "version": "2.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "safari-background-mcp",
+      "version": "2.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SAFARI_MCP_TOOLS",
+          "description": "'all' (default), 'core' for a smaller tool set, or a comma list like snapshot,click,type",
+          "isRequired": false,
+          "format": "string"
+        },
+        {
+          "name": "SAFARI_MCP_AGENT_WINDOW",
+          "description": "1 keeps agent tabs in a separate Safari window (default 0: background tabs in your window)",
+          "isRequired": false,
+          "format": "string"
+        },
+        {
+          "name": "SAFARI_MCP_STATE",
+          "description": "Where the agent window id is remembered (default $TMPDIR/safari-background-mcp.json)",
+          "isRequired": false,
+          "format": "string"
+        }
+      ]
+    }
+  ],
+  "title": "Safari (background)"
+}

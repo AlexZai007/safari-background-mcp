@@ -2,6 +2,7 @@
   "name": "safari-background-mcp",
   "version": "2.0.0",
   "description": "MCP server that drives your real Safari (with your logins) entirely in the background: never steals focus, fast persistent bridge, context-frugal output.",
+  "mcpName": "io.github.AlexZai007/safari-background-mcp",
   "type": "module",
   "main": "src/server.mjs",
   "bin": {
@@ -26,15 +27,29 @@
     "darwin"
   ],
   "keywords": [
-    "mcp",
-    "model-context-protocol",
-    "safari",
-    "macos",
+    "ai-agent",
+    "applescript",
+    "automation",
     "browser-automation",
     "claude",
-    "ai-agent"
+    "claude-code",
+    "cursor",
+    "jxa",
+    "macos",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "safari"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AlexZai007/safari-background-mcp.git"
+  },
+  "homepage": "https://github.com/AlexZai007/safari-background-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/AlexZai007/safari-background-mcp/issues"
+  },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
     "zod": "^4.6.7"
