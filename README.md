@@ -9,6 +9,7 @@
   <img src="https://img.shields.io/badge/node-%E2%89%A520-339933?logo=node.js&logoColor=white" alt="Node 20+">
   <img src="https://img.shields.io/badge/MCP-server-7C3AED" alt="MCP server">
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
+  <a href="https://glama.ai/mcp/servers/AlexZai007/safari-background-mcp"><img src="https://glama.ai/mcp/servers/AlexZai007/safari-background-mcp/badges/score.svg" alt="safari-background-mcp MCP server"></a>
 </p>
 
 <p align="center">
