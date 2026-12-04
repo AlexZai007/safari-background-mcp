@@ -1,0 +1,42 @@
+{
+  "name": "safari-background-mcp",
+  "version": "2.0.0",
+  "description": "MCP server that drives your real Safari (with your logins) entirely in the background: never steals focus, fast persistent bridge, context-frugal output.",
+  "type": "module",
+  "main": "src/server.mjs",
+  "bin": {
+    "safari-background-mcp": "server.mjs"
+  },
+  "files": [
+    "server.mjs",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test \"test/unit/*.test.mjs\"",
+    "test:e2e": "node --test --test-concurrency=1 \"test/e2e/*.test.mjs\"",
+    "test:all": "npm test && npm run test:e2e"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "os": [
+    "darwin"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "safari",
+    "macos",
+    "browser-automation",
+    "claude",
+    "ai-agent"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e1b4b"/><stop offset=".6" stop-color="#2e1065"/><stop offset="1" stop-color="#4a044e"/></linearGradient>
+    <radialGradient id="glow" cx=".78" cy=".45" r=".45"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".55"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="t" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ddd6fe"/></linearGradient>
+    <filter id="sh"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000" flood-opacity=".5"/></filter>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#fff" fill-opacity=".07"/></pattern>
+  </defs>
+  <rect width="1280" height="420" fill="url(#bg)"/>
+  <rect width="1280" height="420" fill="url(#dots)"/>
+  <rect width="1280" height="420" fill="url(#glow)"/>
+
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+    <text x="72" y="118" font-size="17" font-weight="bold" letter-spacing="3" fill="#a78bfa">MODEL CONTEXT PROTOCOL SERVER · macOS</text>
+    <text x="70" y="182" font-size="56" font-weight="bold" letter-spacing="-1.5" fill="url(#t)">safari-background-mcp</text>
+    <text x="72" y="232" font-size="24" fill="#e9d5ff">AI agents drive <tspan font-weight="bold" fill="#fff">your real Safari</tspan>, with your logins —</text>
+    <text x="72" y="266" font-size="24" fill="#e9d5ff">without ever taking the screen away from you.</text>
+    <g font-size="15" font-weight="bold">
+      <rect x="72" y="306" width="168" height="38" rx="19" fill="#fff" fill-opacity=".1" stroke="#c4b5fd" stroke-opacity=".45"/><text x="156" y="330" text-anchor="middle" fill="#f5f3ff">never steals focus</text>
+      <rect x="252" y="306" width="154" height="38" rx="19" fill="#fff" fill-opacity=".1" stroke="#c4b5fd" stroke-opacity=".45"/><text x="329" y="330" text-anchor="middle" fill="#f5f3ff">~15 ms per call</text>
+      <rect x="418" y="306" width="176" height="38" rx="19" fill="#fff" fill-opacity=".1" stroke="#c4b5fd" stroke-opacity=".45"/><text x="506" y="330" text-anchor="middle" fill="#f5f3ff">26 tools · ~5k tokens</text>
+      <rect x="606" y="306" width="150" height="38" rx="19" fill="#fff" fill-opacity=".1" stroke="#c4b5fd" stroke-opacity=".45"/><text x="681" y="330" text-anchor="middle" fill="#f5f3ff">no extension</text>
+    </g>
+  </g>
+
+  <!-- back window: the user's tab, untouched -->
+  <g filter="url(#sh)" transform="translate(860 70)">
+    <rect width="340" height="230" rx="12" fill="#f4f4f5"/>
+    <rect width="340" height="34" rx="12" fill="#e4e4e7"/><rect y="22" width="340" height="12" fill="#e4e4e7"/>
+    <circle cx="18" cy="17" r="5" fill="#ff5f57"/><circle cx="34" cy="17" r="5" fill="#febc2e"/><circle cx="50" cy="17" r="5" fill="#28c840"/>
+    <rect x="86" y="8" width="170" height="18" rx="5" fill="#fff"/><text x="171" y="21" text-anchor="middle" font-family="Helvetica Neue" font-size="11" fill="#71717a">your tab · stays in front</text>
+    <rect x="22" y="56" width="180" height="12" rx="6" fill="#d4d4d8"/><rect x="22" y="80" width="290" height="8" rx="4" fill="#e4e4e7"/><rect x="22" y="96" width="250" height="8" rx="4" fill="#e4e4e7"/><rect x="22" y="112" width="270" height="8" rx="4" fill="#e4e4e7"/>
+  </g>
+  <!-- front card: agent tab in the background -->
+  <g filter="url(#sh)" transform="translate(940 170)">
+    <rect width="290" height="196" rx="12" fill="#ffffff"/>
+    <rect width="290" height="30" rx="12" fill="#ede9fe"/><rect y="18" width="290" height="12" fill="#ede9fe"/>
+    <text x="16" y="20" font-family="Menlo" font-size="12" font-weight="bold" fill="#6d28d9">agent tab · background</text>
+    <g font-family="Menlo" font-size="12.5">
+      <text x="16" y="58" fill="#7c3aed">❯ <tspan fill="#18181b" font-weight="bold">safari_fill</tspan></text>
+      <text x="16" y="80" fill="#059669">✓ textbox "Full name"</text>
+      <text x="16" y="99" fill="#059669">✓ combobox "Team size"</text>
+      <text x="16" y="126" fill="#7c3aed">❯ <tspan fill="#18181b" font-weight="bold">safari_click</tspan></text>
+      <text x="16" y="148" fill="#3f3f46">changes since last snapshot:</text>
+      <text x="16" y="167" fill="#059669">+ ## You're on the list!</text>
+    </g>
+  </g>
+</svg>

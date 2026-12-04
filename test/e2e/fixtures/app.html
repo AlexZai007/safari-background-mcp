@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>App fixture</title>
+<style>
+  #drag { width: 80px; height: 40px; background: #cde; }
+  #drop { width: 160px; height: 60px; border: 2px dashed #888; }
+  .card { cursor: pointer; padding: 6px; border: 1px solid #ddd; display: inline-block; }
+  #menu { display: none; }
+  [role=listbox] { display: none; border: 1px solid #aaa; }
+  [role=listbox].open { display: block; }
+  #spacer { height: 2000px; }
+</style>
+</head>
+<body>
+<h1>Dashboard</h1>
+<button id="add">Add item</button>
+<ul id="items"></ul>
+
+<h2>Dialogs</h2>
+<button id="alert" onclick="alert('Hello from alert')">Show alert</button>
+<button id="confirm" onclick="document.getElementById('cres').textContent = 'confirm:' + confirm('Delete it?')">Ask confirm</button>
+<button id="prompt" onclick="document.getElementById('pres').textContent = 'prompt:' + prompt('Your name?', 'anon')">Ask prompt</button>
+<span id="cres"></span> <span id="pres"></span>
+
+<h2>Debug</h2>
+<button id="err" onclick="console.error('boom', {code: 42}); setTimeout(() => { throw new Error('async kaboom') })">Make errors</button>
+<button id="api" onclick="fetch('/api/echo?x=1').then(r => r.json()).then(j => document.getElementById('apires').textContent = 'api:' + j.x)">Call API</button>
+<button id="missing" onclick="fetch('/nope-404')">Call missing</button>
+<span id="apires"></span>
+
+<h2>Widgets</h2>
+<div class="card" onclick="this.textContent = 'Card opened'">Open card</div>
+<button id="hoverme" onmouseenter="document.getElementById('menu').style.display = 'block'">Products</button>
+<div id="menu"><a href="#laptops">Laptops</a></div>
+<div>
+  <button id="combo" role="combobox" aria-expanded="false" onclick="const l = document.getElementById('lb'); l.classList.toggle('open'); this.setAttribute('aria-expanded', l.classList.contains('open'))">Pick a fruit</button>
+  <div id="lb" role="listbox">
+    <div role="option" onclick="pick(this)">Apple</div>
+    <div role="option" onclick="pick(this)">Banana</div>
+    <div role="option" onclick="pick(this)">Cherry</div>
+  </div>
+  <span id="fruit"></span>
+</div>
+<div id="drag" draggable="true">Drag me</div>
+<div id="drop">Drop here</div>
+<span id="dropres"></span>
+<input type="file" id="file" multiple aria-label="Attachment">
+<span id="fileres"></span>
+<my-widget></my-widget>
+<iframe id="fr" src="/frame.html" style="width:300px;height:80px"></iframe>
+<p><a id="newtab" href="/form.html" target="_blank">Open form in new tab</a></p>
+<p><a id="tolink" href="/form.html">Go to form</a></p>
+<button id="push" onclick="history.pushState({}, '', '/app.html?view=2'); document.getElementById('view').textContent = 'view 2'">Client route</button>
+<span id="view"></span>
+<p>Text paragraph with the magic word pineapple inside it.</p>
+<div style="display: contents"><p>Contents wrapper text mango</p></div>
+<svg id="star" width="24" height="24" style="cursor: pointer" aria-label="Star icon"><circle cx="12" cy="12" r="10" fill="gold"></circle></svg>
+<span id="starres"></span>
+<label for="dup">Size</label>
+<select id="dup"><option value="">Pick a size</option><option value="">Small (sold out)</option><option value="m">Medium</option></select>
+<table><tr><th>Plan</th><th>Price</th></tr><tr><td>Free</td><td>$0</td></tr><tr><td>Pro</td><td>$9</td></tr></table>
+<div id="spacer"></div>
+<button id="bottom">Bottom button</button>
+<script>
+  document.getElementById('star').addEventListener('click', () => { document.getElementById('starres').textContent = 'starred'; });
+  let n = 0;
+  document.getElementById('add').onclick = () => { const li = document.createElement('li'); const b = document.createElement('button'); b.textContent = 'Item ' + (++n); li.appendChild(b); document.getElementById('items').appendChild(li); };
+  function pick(el) { document.getElementById('fruit').textContent = 'fruit:' + el.textContent; document.getElementById('lb').classList.remove('open'); }
+  const drag = document.getElementById('drag'), drop = document.getElementById('drop');
+  drag.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', 'payload-1'));
+  drop.addEventListener('dragover', e => e.preventDefault());
+  drop.addEventListener('drop', e => { e.preventDefault(); document.getElementById('dropres').textContent = 'dropped:' + e.dataTransfer.getData('text/plain'); });
+  document.getElementById('file').addEventListener('change', e => { document.getElementById('fileres').textContent = 'files:' + [...e.target.files].map(f => f.name + '/' + f.size).join(','); });
+  customElements.define('my-widget', class extends HTMLElement {
+    connectedCallback() {
+      const r = this.attachShadow({ mode: 'open' });
+      r.innerHTML = '<button id="sh">Shadow button</button><span id="shres"></span>';
+      r.getElementById('sh').onclick = () => { r.getElementById('shres').textContent = 'shadow clicked'; };
+    }
+  });
+</script>
+</body>
+</html>

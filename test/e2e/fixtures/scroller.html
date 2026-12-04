@@ -1,0 +1,10 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Scroller fixture</title>
+<style>html, body { height: 100%; margin: 0; overflow: hidden; } #main { height: 100%; overflow-y: auto; } .row { height: 120px; border-bottom: 1px solid #eee; }</style>
+</head>
+<body><div id="main"></div>
+<script>
+  const m = document.getElementById('main');
+  for (let i = 1; i <= 60; i++) { const d = document.createElement('div'); d.className = 'row'; d.textContent = 'Row ' + i; m.appendChild(d); }
+</script>
+</body></html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit — Request early access</title>
+<style>
+  :root { --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --brand:#4f46e5; --brand2:#7c3aed; --ok:#059669; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font: 15px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    color: var(--ink);
+    background: radial-gradient(1200px 600px at 10% -10%, #e0e7ff 0%, transparent 60%),
+                radial-gradient(900px 500px at 110% 10%, #f3e8ff 0%, transparent 55%), #f8fafc;
+    display: grid; place-items: center; padding: 32px 16px;
+  }
+  .card { width: 100%; max-width: 560px; background: #fff; border: 1px solid var(--line); border-radius: 18px;
+          box-shadow: 0 20px 50px -20px rgba(15,23,42,.18); padding: 32px 36px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.01em; }
+  .logo { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, var(--brand), var(--brand2)); }
+  h1 { font-size: 26px; letter-spacing: -.02em; margin: 18px 0 4px; }
+  p.sub { margin: 0 0 22px; color: var(--muted); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .field { margin-bottom: 14px; }
+  label.l { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  input[type=text], input[type=email], select, textarea {
+    width: 100%; font: inherit; color: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff;
+    transition: border-color .15s, box-shadow .15s; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px rgba(79,70,229,.12); }
+  select { appearance: none; -webkit-appearance: none; padding-right: 34px;
+           background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2364748b' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center; }
+  textarea { resize: none; height: 72px; }
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .plan { position: relative; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; cursor: pointer; transition: all .15s; }
+  .plan input { position: absolute; opacity: 0; }
+  .plan b { display: block; font-size: 14px; }
+  .plan span { color: var(--muted); font-size: 12.5px; }
+  .plan:has(input:checked) { border-color: var(--brand); background: #eef2ff; box-shadow: 0 0 0 3px rgba(79,70,229,.12); }
+  .check { display: flex; gap: 10px; align-items: center; margin: 16px 0 20px; font-size: 14px; }
+  .check input { width: 18px; height: 18px; accent-color: var(--brand); }
+  button { width: 100%; font: inherit; font-weight: 600; color: #fff; border: 0; border-radius: 12px; padding: 12px;
+           background: linear-gradient(135deg, var(--brand), var(--brand2)); cursor: pointer; }
+  .done { display: none; text-align: center; padding: 26px 0 6px; }
+  .done .tick { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%; background: #d1fae5; color: var(--ok);
+                display: grid; place-items: center; font-size: 34px; font-weight: 700; }
+  .done h2 { margin: 0 0 6px; letter-spacing: -.02em; }
+  .done p { margin: 0; color: var(--muted); }
+  .done code { background: #f1f5f9; padding: 2px 6px; border-radius: 6px; }
+  .sent form { display: none; } .sent .done { display: block; }
+</style>
+</head>
+<body>
+<main class="card" id="card">
+  <div class="brand"><div class="logo"></div> Orbit</div>
+  <form id="f">
+    <h1>Request early access</h1>
+    <p class="sub">Tell us a bit about your team and we will get you set up.</p>
+    <div class="row">
+      <div class="field"><label class="l" for="name">Full name</label><input id="name" name="name" type="text" placeholder="Jane Appleseed"></div>
+      <div class="field"><label class="l" for="email">Work email</label><input id="email" name="email" type="email" placeholder="jane@company.com"></div>
+    </div>
+    <div class="field"><label class="l" for="size">Team size</label>
+      <select id="size" name="size"><option value="">Choose…</option><option>Just me</option><option>2–10</option><option>11–50</option><option>51–200</option><option>200+</option></select></div>
+    <div class="field"><label class="l" for="use">What will you build?</label><textarea id="use" name="use" placeholder="A few words…"></textarea></div>
+    <div class="field"><label class="l">Plan</label>
+      <div class="plans">
+        <label class="plan"><input type="radio" name="plan" value="Starter" checked><b>Starter</b><span>Free</span></label>
+        <label class="plan"><input type="radio" name="plan" value="Team"><b>Team</b><span>$12 / seat</span></label>
+        <label class="plan"><input type="radio" name="plan" value="Scale"><b>Scale</b><span>Custom</span></label>
+      </div></div>
+    <label class="check"><input id="terms" type="checkbox" name="terms"> I agree to the terms of service</label>
+    <button type="submit">Request access</button>
+  </form>
+  <div class="done" role="status">
+    <div class="tick">✓</div>
+    <h2>You're on the list!</h2>
+    <p id="msg"></p>
+  </div>
+</main>
+<script>
+  // ?scale=N renders the page at N device pixels per CSS pixel whatever the Safari page zoom is (crisp README frames)
+  const scale = Number(new URLSearchParams(location.search).get('scale'));
+  if (scale) { document.documentElement.style.zoom = scale / devicePixelRatio; document.body.style.background = '#f8fafc'; }
+  document.getElementById('f').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(e.target);
+    document.getElementById('msg').innerHTML =
+      `We'll email <code>${d.get('email')}</code> about the <b>${d.get('plan')}</b> plan.`;
+    document.getElementById('card').classList.add('sent');
+  });
+</script>
+</body>
+</html>

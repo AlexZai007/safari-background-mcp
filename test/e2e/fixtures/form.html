@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Form fixture</title>
+<style>
+  .fake-check input { opacity: 0; position: absolute; }
+  .fake-check span { display: inline-block; padding: 4px; border: 1px solid #999; }
+</style>
+</head>
+<body>
+<h1>Sign up</h1>
+<form id="f">
+  <label for="name">Full name</label> <input id="name" name="name"><br>
+  <input id="email" name="email" type="email" placeholder="Email address"><br>
+  <label>Password <input id="pw" name="pw" type="password"></label><br>
+  <label for="bio">Bio</label> <textarea id="bio" name="bio"></textarea><br>
+  <label for="country">Country</label>
+  <select id="country" name="country"><option value="">Choose…</option><option value="us">United States</option><option value="ca">Canada</option><option value="de">Germany</option></select><br>
+  <label class="fake-check"><input id="terms" type="checkbox" name="terms"><span>I accept the terms</span></label><br>
+  <label><input type="radio" name="plan" value="free" checked> Free</label>
+  <label><input type="radio" name="plan" value="pro"> Pro</label><br>
+  <div id="notes" contenteditable="true" aria-label="Notes" style="border:1px solid #ccc;min-height:20px"></div>
+  <button type="submit">Create account</button>
+</form>
+<pre id="result"></pre>
+<div id="live"></div>
+<script>
+  // emulate a framework that tracks values via input events
+  const state = {};
+  document.querySelectorAll('input,textarea,select').forEach(el => {
+    el.addEventListener('input', () => { state[el.name] = el.type === 'checkbox' ? el.checked : el.value; document.getElementById('live').textContent = JSON.stringify(state); });
+  });
+  document.getElementById('f').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = Object.fromEntries(new FormData(e.target));
+    fd.notes = document.getElementById('notes').textContent;
+    document.getElementById('result').textContent = 'SUBMITTED ' + JSON.stringify(fd);
+  });
+</script>
+</body>
+</html>

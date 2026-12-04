@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 70 1280 320">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8b5cf6"/></marker>
+    <filter id="sh"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1e1b4b" flood-opacity=".12"/></filter>
+  </defs>
+  <rect y="70" width="1280" height="320" rx="20" fill="#faf9ff"/>
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+    <g filter="url(#sh)">
+      <rect x="40" y="110" width="210" height="130" rx="16" fill="#fff" stroke="#e4e4e7"/>
+      <rect x="320" y="110" width="250" height="130" rx="16" fill="#fff" stroke="#e4e4e7"/>
+      <rect x="640" y="110" width="250" height="130" rx="16" fill="#fff" stroke="#e4e4e7"/>
+      <rect x="960" y="110" width="280" height="130" rx="16" fill="#fff" stroke="#c4b5fd"/>
+    </g>
+    <text x="145" y="150" text-anchor="middle" font-size="19" font-weight="bold" fill="#18181b">MCP client</text>
+    <text x="145" y="178" text-anchor="middle" font-size="14" fill="#52525b">Claude Code · Claude Desktop</text>
+    <text x="145" y="198" text-anchor="middle" font-size="14" fill="#52525b">Cursor · any MCP host</text>
+
+    <text x="445" y="150" text-anchor="middle" font-size="19" font-weight="bold" fill="#18181b">Node server</text>
+    <text x="445" y="178" text-anchor="middle" font-size="14" fill="#52525b">26 tools · request queue</text>
+    <text x="445" y="198" text-anchor="middle" font-size="14" fill="#52525b">timeouts · auto-restart</text>
+    <text x="445" y="222" text-anchor="middle" font-size="12.5" font-family="Menlo" fill="#7c3aed">src/server.mjs, bridge.mjs</text>
+
+    <text x="765" y="150" text-anchor="middle" font-size="19" font-weight="bold" fill="#18181b">JXA bridge</text>
+    <text x="765" y="178" text-anchor="middle" font-size="14" fill="#52525b">one long-lived osascript</text>
+    <text x="765" y="198" text-anchor="middle" font-size="14" fill="#52525b">background tabs · focus guard</text>
+    <text x="765" y="222" text-anchor="middle" font-size="12.5" font-family="Menlo" fill="#7c3aed">src/jxa/bridge.js</text>
+
+    <text x="1100" y="150" text-anchor="middle" font-size="19" font-weight="bold" fill="#18181b">Your Safari</text>
+    <text x="1100" y="178" text-anchor="middle" font-size="14" fill="#52525b">real profile, cookies, logins</text>
+    <text x="1100" y="198" text-anchor="middle" font-size="14" fill="#52525b">page runtime <tspan font-family="Menlo" fill="#7c3aed">window.__mcp</tspan></text>
+    <text x="1100" y="222" text-anchor="middle" font-size="12.5" font-family="Menlo" fill="#7c3aed">src/page/runtime.js</text>
+
+    <g stroke="#8b5cf6" stroke-width="2.2" fill="none" marker-end="url(#a)">
+      <path d="M254 175H314"/><path d="M574 175H634"/><path d="M894 175H954"/>
+    </g>
+    <g font-size="13" font-weight="bold" fill="#6d28d9" text-anchor="middle">
+      <text x="285" y="164">stdio</text><text x="605" y="164">NDJSON</text><text x="925" y="164">Apple Events</text>
+    </g>
+
+    <g font-size="15" fill="#3f3f46">
+      <text x="40" y="300" font-weight="bold" fill="#18181b">Why it is fast</text>
+      <text x="40" y="326">one persistent bridge instead of a new</text>
+      <text x="40" y="346">process per call: ~15 ms per round-trip</text>
+      <text x="460" y="300" font-weight="bold" fill="#18181b">Why it never steals focus</text>
+      <text x="460" y="326">agent tabs open unselected; all input is</text>
+      <text x="460" y="346">DOM events inside the page, Safari is never activated</text>
+      <text x="900" y="300" font-weight="bold" fill="#18181b">Why it is cheap on context</text>
+      <text x="900" y="326">compact snapshots with stable refs,</text>
+      <text x="900" y="346">change reports instead of page dumps</text>
+    </g>
+  </g>
+</svg>
