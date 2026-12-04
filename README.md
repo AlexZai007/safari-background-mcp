@@ -32,8 +32,8 @@ An agent signs up on a web page. On the left — what happens inside the agent's
 
 <table>
   <tr>
-    <td width="44%" valign="top"><img src="docs/media/safari-demo.gif" alt="Safari: the agent fills the form in a background tab and submits it"></td>
-    <td width="56%" valign="top"><img src="docs/media/terminal-demo.gif" alt="Terminal: the tool calls and their compact responses"></td>
+    <td width="40%" valign="top"><img src="docs/media/safari-demo.gif" alt="Safari: the agent fills the form in a background tab and submits it"></td>
+    <td width="60%" valign="top"><img src="docs/media/terminal-demo.gif" alt="Terminal: the tool calls and their compact responses"></td>
   </tr>
   <tr>
     <td align="center"><sub>inside the background tab</sub></td>
